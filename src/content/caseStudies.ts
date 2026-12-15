@@ -18,6 +18,75 @@ const shot = shotsFor('yezzz');
 const adShot = shotsFor('ad-management-app');
 const esimShot = shotsFor('yo-esim');
 
+/** Desktop screens of the FinTech case: exported 1,600 px wide, opened full size on click. */
+const fintechShot = (name: string, alt: string, height: number): Screen => ({
+  ...shotsFor('fintech')(name, alt, height, 1600),
+  device: 'desktop',
+});
+
+const fintechScreens = {
+  profileMenu: fintechShot(
+    'profile-menu',
+    'Trading terminal with the profile menu open: the account list, Real and Demo switches, and links to accounts, billing, documents, finance and settings',
+    900,
+  ),
+  accountCentre: fintechShot(
+    'account-trading',
+    'Account centre, Trading accounts page: a side menu, three linked accounts with Current and Switch actions, and a profile card',
+    900,
+  ),
+  deposit: fintechShot(
+    'deposit',
+    'Deposit funds: a saved Visa card, other methods, an amount with quick chips and fees, and balance and limits on the right',
+    1052,
+  ),
+  marginWarning: fintechShot(
+    'margin-warning',
+    'Terminal at a margin call: the margin level of 138% in the header and a banner above the open orders with Deposit 1,550 USD and Close positions',
+    900,
+  ),
+  marginDeposit: fintechShot(
+    'margin-deposit',
+    'Deposit form opened from the margin call with 1,550 USD filled in and an After this deposit block showing the margin level going from 138% to 200%',
+    1221,
+  ),
+  marginRestored: fintechShot(
+    'margin-restored',
+    'Confirmation: Margin level is back to 200%, 1,550 USD credited, positions stay open, with a Set a margin alert button',
+    900,
+  ),
+  withdrawForm: fintechShot(
+    'withdraw-form',
+    'Withdraw funds: a refund rule, three withdrawal methods, an amount with the margin level after withdrawal, and free margin next to the balance',
+    1014,
+  ),
+  withdrawError: fintechShot(
+    'withdraw-error',
+    'Withdraw funds with 9,500 USD entered: the field is red, it says the amount exceeds free margin, the margin level after is 61%, and Continue is disabled',
+    1014,
+  ),
+  mobileWithdrawForm: shotsFor('fintech')(
+    'mobile-withdraw-form',
+    'Mobile withdraw form: the account with free margin of 8,230 USD, a refund rule, three methods, 2,000 USD entered, a margin level after of 388% and a Continue button',
+    1559,
+  ),
+  mobileWithdrawError: shotsFor('fintech')(
+    'mobile-withdraw-error',
+    'Mobile withdraw form with 9,500 USD entered: the field is red, the error says it exceeds free margin by 1,270 USD, and the margin level after is 91%, a margin call risk',
+    1559,
+  ),
+  withdrawalDetails: fintechShot(
+    'withdrawal-details',
+    'Withdrawal details: status Processing, a timeline from submitted to received with an expected date, the details, and receipt and support actions',
+    900,
+  ),
+  news: fintechShot(
+    'news-feed',
+    'News feed: a top story, the latest news with instrument tags and prices, trending instruments, an economic calendar and news alerts',
+    1211,
+  ),
+};
+
 const screens = {
   before: shot(
     'before',
@@ -245,8 +314,224 @@ const esimScreens = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'fintech',
+    next: { title: 'Yezzz! Retail Telecom Brand', slug: 'yezzz' },
+    hero: {
+      kicker: 'Case study · FinTech trading platform',
+      title: 'Keeping a trader’s money in view, from deposit to withdrawal.',
+      lead: 'A web trading platform for a retail broker. I redesigned the screens around the client’s money: the profile menu, the account centre, deposits, withdrawals and news. Two hypotheses led the work. One turns a margin call into a one-step top-up. The other stops a withdrawal from breaking the account.',
+      facts: [
+        { label: 'Role', value: 'Product Designer, solo' },
+        {
+          label: 'Scope',
+          value: 'Profile menu, account centre, finance, news',
+        },
+        { label: 'Platform', value: 'Web · desktop and mobile' },
+        { label: 'Business domain', value: 'Online brokerage, FinTech' },
+      ],
+      screens: [fintechScreens.profileMenu],
+    },
+    overview: {
+      problem:
+        'In a brokerage, money moves both ways and each move can hurt. A client at a margin call has minutes to react, a withdrawal can close the account an hour later, and a bank decline looks like a generic error.',
+      solution:
+        'I traced the client’s money path, took 2 of 7 key hypotheses (from 30 on the original board) and designed them as full flows: a margin-call top-up with the amount already filled in, and a withdrawal that shows free margin and margin level before the client confirms.',
+      impact:
+        'Success was defined before the build: a margin-call save rate from about 15% to 18.5%, funds credited in under 90 seconds, and 35% fewer “where is my money” contacts. Each metric has a starting point, a target and a rule for what happens next.',
+    },
+    role: {
+      title: 'Product Designer, solo',
+      text: 'I worked on this alone. I took the platform from a board of hypotheses to screens: choosing which money problems to solve, drawing the flows with their error and edge states, and writing the in-product wording for margin, limits and refund rules.',
+      scope: [
+        'Profile menu and account switcher',
+        'Account centre: profile, verification, trading accounts, security',
+        'Finance: deposit, withdraw, transfer and history',
+        'Margin-call top-up flow',
+        'Withdrawal with free margin and margin level',
+        'News feed, article and alerts, in dark and light',
+        'Desktop and mobile layouts',
+      ],
+    },
+    problem: {
+      title: 'Money moves both ways, and each move can go wrong.',
+      text: 'A client puts money in, trades with it and takes it out. The hypotheses board followed that path from verification to the next deposit and marked the places where the client, or the broker, loses money.',
+      stats: [
+        {
+          value: '30',
+          label: 'Hypotheses on the board',
+          note: 'Each one targets a leak in the client’s money path.',
+        },
+        {
+          value: '7',
+          label: 'Key hypotheses',
+          note: 'Each one has a primary metric and a success threshold.',
+        },
+        {
+          value: '2',
+          label: 'Designed in this case',
+          note: 'Both treat a money screen as a risk control.',
+        },
+      ],
+      frictionTitle: 'Four places where a client’s money leaks',
+      friction: [
+        {
+          title: 'Minutes to react at a margin call',
+          text: 'The client has to work out the amount, find Finance and fill in a form. Meanwhile the account slides towards stop out, and the client leaves with a loss and a grudge.',
+        },
+        {
+          title: 'A withdrawal that breaks the account',
+          text: 'Clients withdraw the “balance” without seeing that open positions hold part of it. An hour later the account is closed at stop out.',
+        },
+        {
+          title: 'A bank decline with no way forward',
+          text: 'Banks treat brokers as high-risk merchants, so card declines are common. A generic error makes clients think it is their fault, and they leave with the intent to pay still in hand.',
+        },
+        {
+          title: 'Fear on the first deposit',
+          text: 'A verified client does not deposit. They do not know where to start, what they will be charged in their currency, or whether they can get the money back.',
+        },
+      ],
+      question:
+        'How might I make deposits and withdrawals protect the account, not only move the money?',
+    },
+    hypotheses: {
+      title: 'Thirty hypotheses, seven key ones, two taken to design.',
+      text: 'The two I chose are the ones where design works as risk control and the cause is clear. Each one carries a test plan and a success threshold, so the team knows in advance what would prove it right.',
+      statements: [
+        {
+          tag: 'Deposit · margin call',
+          title: 'Make the deposit a rescue, not a sale',
+          text: 'If a margin call shows the exact amount that brings the account back to a safe level and lets the client top up in one click, more accounts survive the drawdown, and net deposits grow without pushy sales.',
+        },
+        {
+          tag: 'Withdrawal · risk',
+          title: 'A withdrawal must not break the account',
+          text: 'If the screen shows how much can be withdrawn safely and the margin level after the withdrawal, before the client confirms, withdrawals that end in a stop out disappear.',
+        },
+      ],
+      takeaway:
+        'Both hypotheses share one thread: margin level, the number that tells a client how close the account is to closing. Every screen in the case shows it.',
+    },
+    solution: {
+      title: 'Two hypotheses, designed end to end.',
+      text: 'For each one I drew the whole flow, including the error and edge states. The wording was written to read as risk management, never as a push to trade more.',
+      directions: [
+        {
+          title: 'A margin call that ends in one top-up',
+          summary:
+            'At a margin call the client has minutes. The terminal says so on the spot, and the deposit opens with the right amount already filled in.',
+          hypothesis:
+            'If a margin call shows the exact amount that brings the account back to a safe level and lets the client top up in one click, more accounts survive the drawdown and net deposits grow without pushy sales.',
+          decision: [
+            'The margin level sits in the header, and a banner above the open positions names the stop-out line with two choices side by side: Deposit 1,550 USD or Close positions.',
+            'The deposit form opens with that amount filled in. A note says it brings the margin level to 200%, and the client can still change it.',
+            'An “After this deposit” block shows margin level, free margin and equity before and after: 138% → 200%.',
+            'The last screen says “Margin level is back to 200%”, confirms that positions stay open and offers a margin alert.',
+            'The copy says “bring it back to 200%”, not “trade more”, so it reads as risk management and not as an incentive.',
+          ],
+          tags: [
+            'Margin level in the header',
+            'One-step top-up',
+            'Safe-range wording',
+          ],
+          screens: [
+            fintechScreens.marginWarning,
+            fintechScreens.marginDeposit,
+            fintechScreens.marginRestored,
+          ],
+        },
+        {
+          title: 'A withdrawal that shows what it will do to the account',
+          summary:
+            'A client can withdraw the “balance” without seeing that open positions hold part of it. The screen now separates the money that is free from the money that is not.',
+          hypothesis:
+            'If the screen shows how much can be withdrawn safely, and the margin level after the withdrawal, before the client confirms, withdrawals that end in a stop out disappear.',
+          decision: [
+            '“Free margin (withdrawable)” sits next to balance, margin in use and floating P/L. The account picker shows it too.',
+            'Max fills in the free margin, not the balance.',
+            'A “Margin level after withdrawal” line updates with the amount: 388% for 2,000 USD.',
+            'Past the limit the field turns red and says what to do: close positions or withdraw less. The line shows 61%, below the margin call level, and Continue stays disabled.',
+            'A refund rule above the methods explains that card deposits go back to the same card first, up to 1,500 USD, and the rest by bank wire.',
+            'On mobile the same rules fit one column: free margin sits in the account picker, and the error names the exact excess, 1,270 USD.',
+          ],
+          tags: [
+            'Free margin first',
+            'Margin level after',
+            'An error that explains',
+          ],
+          screens: [fintechScreens.withdrawForm, fintechScreens.withdrawError],
+          mobile: [
+            fintechScreens.mobileWithdrawForm,
+            fintechScreens.mobileWithdrawError,
+          ],
+        },
+      ],
+    },
+    flow: {
+      title: 'One shell around the money.',
+      text: 'The same system covers the rest of the platform: an account centre with trading accounts and limits, a finance hub with deposit, withdraw, transfer and history, a withdrawal timeline, and a news feed with alerts. Click any screen to open it full size.',
+      steps: [
+        { label: 'Account centre', screen: fintechScreens.accountCentre },
+        { label: 'Deposit', screen: fintechScreens.deposit },
+        {
+          label: 'Withdrawal details',
+          screen: fintechScreens.withdrawalDetails,
+        },
+        { label: 'News', screen: fintechScreens.news },
+      ],
+    },
+    impact: {
+      title: 'What success looks like, and how it is checked.',
+      text: 'The work covers seven finance flows with their error and empty states, and two hypotheses taken to screens. For each hypothesis I set one primary metric, a target and a guardrail. The plan is a moderated test of the prototype with traders, then an A/B test on live accounts. If the primary metric reaches its target and the guardrails hold, the flow ships to everyone; if it moves but falls short, we iterate; if a guardrail breaks, we stop.',
+      baseline: {
+        value: '15%',
+        label: 'Margin-call save rate, starting point',
+        note: 'Share of accounts that top up before stop out. Taken from the broker’s own data before the test.',
+      },
+      expected: {
+        value: '18.5%',
+        label: 'Margin-call save rate, target',
+        note: '+3.5 points, about +23% relative, tested on accounts below 150% margin level.',
+      },
+      metricsLabel: 'Metrics and thresholds for the first tests',
+      metrics: [
+        {
+          name: 'Time from margin call to credited funds',
+          text: 'Median time with a saved card, from the banner to the credit.',
+          baseline: 'Starting point 4–5 min → target under 90 s',
+        },
+        {
+          name: 'Stop out within 24 h of a withdrawal',
+          text: 'Share of withdrawals made with open positions that end in a stop out. For scale, IG reports that 2.2% of its retail accounts had positions closed by margin call in a year.',
+          baseline: 'Starting point 2% → target under 0.3%',
+        },
+        {
+          name: '“Where is my money” contacts',
+          text: 'Support contacts per 1,000 withdrawals, eight weeks before and after. Industry guides project up to 50% fewer from a status screen with a timeline.',
+          baseline: 'Target −35% against the baseline',
+        },
+        {
+          name: 'Chargebacks and pressure complaints',
+          text: 'Watched next to the save rate. They must not rise above the baseline.',
+          baseline: 'Guardrail: no increase',
+        },
+      ],
+    },
+    learnings: {
+      title: 'Where a client’s money goes wrong.',
+      items: [
+        'Name the number that matters. Here it is margin level, and every money screen shows it before the client confirms.',
+        'An error should say what to do next: close positions, withdraw less, top up.',
+        'Set the metric, the target and the stop rule before the build. A team can then judge the flow by its numbers instead of by taste.',
+      ],
+    },
+  },
+  {
     slug: 'yezzz',
-    next: { title: 'YO eSIM', slug: 'yo-esim' },
+    next: {
+      title: 'Mobile App for Managing Advertisement',
+      slug: 'ad-management-app',
+    },
     hero: {
       kicker: 'Case study · Yezzz! by Silpo',
       title:
@@ -664,10 +949,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'yo-esim',
-    next: {
-      title: 'Mobile App for Managing Advertisement',
-      slug: 'ad-management-app',
-    },
+    next: { title: 'FinTech Trading Platform', slug: 'fintech' },
     hero: {
       kicker: 'Case study · YO eSIM by Global YO',
       title: 'An eSIM a traveller can buy, install and manage without help.',
@@ -922,7 +1204,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'ad-management-app',
-    next: { title: 'Yezzz! Retail Telecom Brand', slug: 'yezzz' },
+    next: { title: 'YO eSIM', slug: 'yo-esim' },
     hero: {
       kicker: 'Case study · Mobile advertisement app',
       title: 'One app to run advertising on TV screens, from a phone.',

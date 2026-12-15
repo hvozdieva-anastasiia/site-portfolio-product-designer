@@ -135,3 +135,61 @@
     height: auto;
   }
 }
+
+/* Desktop screens are wide: the rationale sits above them, not beside them. */
+.solution-window[data-device='desktop'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.solution-window[data-device='desktop'] .solution-why {
+  border-right: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.solution-window[data-device='desktop'] .rationale {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.solution-window[data-device='desktop']
+  .rationale-card
+  + .rationale-card::before {
+  display: none;
+}
+.solution-screens[data-device='desktop'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(20px, 3vw, 36px);
+}
+.solution-screens[data-device='desktop'] > li,
+.solution-screens[data-device='desktop'][data-count='1'] > li {
+  flex: none;
+  width: auto;
+}
+.solution-screens[data-device='desktop'][data-count='1'] {
+  grid-template-columns: minmax(0, 880px);
+  justify-content: center;
+}
+/* Three screens: the first one leads at full width. */
+.solution-screens[data-device='desktop'][data-count='3'] > li:first-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .solution-window[data-device='desktop'] .rationale,
+  .solution-screens[data-device='desktop'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .solution-screens[data-device='desktop'][data-count='3'] > li:first-child {
+    grid-column: auto;
+  }
+}
+
+/* Phone screens under the desktop ones: a second row with its own label. */
+.solution-mobile {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+.solution-mobile > .label {
+  margin: 0;
+}

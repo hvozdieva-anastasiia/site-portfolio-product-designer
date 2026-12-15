@@ -25,11 +25,13 @@ export function ScreenStrip({
 }: ScreenStripProps) {
   const Tag = steps ? 'ol' : 'ul';
   const multiple = screens.length > 1;
+  const desktop = screens.every((screen) => screen.device === 'desktop');
   return (
     <div
       className="screen-strip"
       data-count={screens.length}
       data-flow={steps ? '' : undefined}
+      data-device={desktop ? 'desktop' : undefined}
     >
       <Aurora variant="panel" />
       {multiple && (
@@ -42,7 +44,7 @@ export function ScreenStrip({
         className="screen-strip-list"
         aria-label={label}
         // Scrolls sideways on phones, so keyboard users must be able to reach it.
-        tabIndex={multiple ? 0 : undefined}
+        tabIndex={multiple && !desktop ? 0 : undefined}
       >
         {screens.map((screen, index) => (
           <li key={screen.src}>

@@ -10,18 +10,24 @@ type PhoneShotProps = Screen & {
   loading?: 'lazy' | 'eager';
 };
 
-/** One app screen in a rounded device frame, always top-aligned. */
+/**
+ * One app screen, always top-aligned. Phones sit in a rounded device frame.
+ * Desktop screens keep their own proportions and open full size on click, since
+ * their text is too small to read in a column.
+ */
 export function PhoneShot({
   src,
   alt,
   width,
   height,
+  device,
   loading = 'lazy',
 }: PhoneShotProps) {
-  const ratio = Math.min(height / width, MAX_RATIO);
-  return (
+  const desktop = device === 'desktop';
+  const ratio = desktop ? height / width : Math.min(height / width, MAX_RATIO);
+  const frame = (
     <div
-      className="phone-shot"
+      className={desktop ? 'phone-shot phone-shot--desktop' : 'phone-shot'}
       style={{ '--phone-shot-ratio': `1 / ${ratio}` } as CSSProperties}
     >
       <img
@@ -33,5 +39,17 @@ export function PhoneShot({
         decoding="async"
       />
     </div>
+  );
+  if (!desktop) return frame;
+  return (
+    <a
+      className="phone-shot-link"
+      href={src}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Open full size: ${alt}`}
+    >
+      {frame}
+    </a>
   );
 }

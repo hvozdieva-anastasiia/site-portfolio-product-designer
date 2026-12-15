@@ -91,3 +91,45 @@
     flex-basis: min(260px, 100%);
   }
 }
+
+/* Desktop screens: a grid of wide windows that wraps, never a sideways scroll. */
+.screen-strip[data-device='desktop'][data-count] {
+  --strip-gap: clamp(20px, 3vw, 40px);
+}
+.screen-strip[data-device='desktop'][data-count] .screen-strip-hint {
+  display: none;
+}
+.screen-strip[data-device='desktop'][data-count] .screen-strip-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--strip-gap);
+  align-items: start;
+  overflow: visible;
+  padding: clamp(24px, 4vw, 56px);
+}
+.screen-strip[data-device='desktop'][data-count='1'] .screen-strip-list {
+  grid-template-columns: minmax(0, 1040px);
+  justify-content: center;
+}
+.screen-strip[data-device='desktop'][data-count] .screen-strip-list > li {
+  flex: none;
+}
+/* An odd last screen sits centred on its own row, at the width of one column. */
+.screen-strip[data-device='desktop']:not([data-count='1'])
+  .screen-strip-list
+  > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--strip-gap)) / 2);
+}
+@media (max-width: 760px) {
+  .screen-strip[data-device='desktop'][data-count] .screen-strip-list {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px 24px;
+  }
+  .screen-strip[data-device='desktop']:not([data-count='1'])
+    .screen-strip-list
+    > li:last-child:nth-child(odd) {
+    width: auto;
+  }
+}

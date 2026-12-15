@@ -16,6 +16,10 @@ type SolutionCaseProps = {
  */
 export function SolutionCase({ n, direction }: SolutionCaseProps) {
   const id = `direction-${n}`;
+  const desktop = direction.screens.every(
+    (screen) => screen.device === 'desktop',
+  );
+  const device = desktop ? 'desktop' : undefined;
   return (
     <article className="solution" aria-labelledby={id}>
       <header className="solution-head">
@@ -23,7 +27,7 @@ export function SolutionCase({ n, direction }: SolutionCaseProps) {
         <h3 id={id}>{direction.title}</h3>
         <p className="solution-summary">{direction.summary}</p>
       </header>
-      <div className="solution-window">
+      <div className="solution-window" data-device={device}>
         <div className="solution-why">
           <Label>Design rationale</Label>
           <RationaleStack
@@ -40,6 +44,7 @@ export function SolutionCase({ n, direction }: SolutionCaseProps) {
           <ul
             className="solution-screens"
             data-count={direction.screens.length}
+            data-device={device}
             aria-label={`Screens for ${direction.title}`}
           >
             {direction.screens.map((screen) => (
@@ -48,6 +53,22 @@ export function SolutionCase({ n, direction }: SolutionCaseProps) {
               </li>
             ))}
           </ul>
+          {direction.mobile && (
+            <div className="solution-mobile">
+              <Label>On mobile</Label>
+              <ul
+                className="solution-screens"
+                data-count={direction.mobile.length}
+                aria-label={`Mobile screens for ${direction.title}`}
+              >
+                {direction.mobile.map((screen) => (
+                  <li key={screen.src}>
+                    <PhoneShot {...screen} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </article>

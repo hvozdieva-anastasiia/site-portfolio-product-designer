@@ -36,8 +36,8 @@ export type Case = {
   tools: Tool[];
   /** One factual line shown at the bottom of the card. */
   outcome: { value: string; label: string };
-  /** Behance project page with the full case study. */
-  behance: string;
+  /** Behance project page with the full case study, when there is one. */
+  behance?: string;
   /** Shown on the short case page only. Left out when a date isn't wanted. */
   published?: string;
   team: string;
@@ -110,6 +110,9 @@ export type Screen = {
   alt: string;
   width: number;
   height: number;
+  /** Desktop screens are shown wide in a window and open full size on click.
+   * Without it the screen is a phone. */
+  device?: 'desktop';
 };
 
 /** A plain fact with a small label above it. */
@@ -142,6 +145,8 @@ export type SolutionDirection = {
   decision: string[];
   tags: string[];
   screens: Screen[];
+  /** Phone versions of the same flow, shown under the main screens. */
+  mobile?: Screen[];
 };
 
 export type TrackedMetric = { name: string; text: string; baseline?: string };

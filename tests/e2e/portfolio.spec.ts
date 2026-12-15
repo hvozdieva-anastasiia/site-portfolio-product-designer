@@ -1,11 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test('shows the three cases and opens a case page', async ({ page }) => {
+test('shows the four cases and opens a case page', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'View selected work' }).click();
   await expect(page).toHaveURL(/#cases$/);
-  await expect(page.getByRole('article')).toHaveCount(3);
+  await expect(page.getByRole('article')).toHaveCount(4);
   await page
     .getByRole('link', { name: 'View project: Yezzz! Retail Telecom Brand' })
     .first()
@@ -405,6 +405,60 @@ test('passes automated WCAG 2.2 AA checks on the Yezzz! case study', async ({
 test('passes automated WCAG 2.2 AA checks on a case page', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/cases/yo-esim');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test('the FinTech case shows desktop screens without a logo or sideways scroll', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page
+    .getByRole('link', { name: 'View project: FinTech Trading Platform' })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/cases\/fintech$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: /trader’s money in view/ }),
+  ).toBeVisible();
+  const chapters = [
+    'Money moves both ways, and each move can go wrong.',
+    'Thirty hypotheses, seven key ones, two taken to design.',
+    'Two hypotheses, designed end to end.',
+    'One shell around the money.',
+    'What success looks like, and how it is checked.',
+  ];
+  const headings = await page
+    .getByRole('heading', { level: 2 })
+    .allTextContents();
+  const order = chapters.map((title) => headings.indexOf(title));
+  expect(order.every((index) => index >= 0)).toBe(true);
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+  // Desktop screens open full size and never scroll the page sideways.
+  await expect(
+    page.getByRole('link', { name: /^Open full size: / }).first(),
+  ).toHaveAttribute('href', /cases\/fintech\/.+\.webp$/);
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+      `${width}px`,
+    ).toBe(true);
+  }
+});
+
+test('passes automated WCAG 2.2 AA checks on the FinTech case', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/cases/fintech');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

@@ -60,14 +60,16 @@ export function CasePage({ slug }: { slug: string }) {
         </Display>
         <p className="case-page-lead">{item.summary}</p>
         <div className="case-page-actions">
-          <ButtonLink
-            variant="carbon"
-            href={item.behance}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Full case on Behance <span aria-hidden="true">↗</span>
-          </ButtonLink>
+          {item.behance && (
+            <ButtonLink
+              variant="carbon"
+              href={item.behance}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Full case on Behance <span aria-hidden="true">↗</span>
+            </ButtonLink>
+          )}
           <OutcomeLine>
             {item.published
               ? `${item.team} · published ${item.published}`
