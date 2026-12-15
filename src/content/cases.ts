@@ -43,7 +43,7 @@ export const cases: Case[] = [
       { label: 'Flows', tags: ['Deposit', 'Withdrawal', 'Margin call'] },
       { label: 'Business domain', tags: ['FinTech', 'Brokerage'] },
     ],
-    tools: [tools.figma],
+    tools: [tools.figma, tools.hotjar, tools.confluence, tools.slack],
     outcome: { value: 'Web platform', label: 'and mobile version' },
     team: 'Solo project',
     cover: `${import.meta.env.BASE_URL}cases/fintech/cover.webp`,

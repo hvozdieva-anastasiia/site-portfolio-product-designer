@@ -17,6 +17,7 @@ export const tools = {
   ga: { name: 'Google Analytics', icon: 'googleanalytics' },
   notion: { name: 'Notion', icon: 'notion' },
   jira: { name: 'Jira', icon: 'jira' },
+  confluence: { name: 'Confluence', icon: 'confluence' },
   linear: { name: 'Linear', icon: 'linear' },
   slack: { name: 'Slack', icon: 'slack' },
   invision: { name: 'InVision', mono: 'In' },
