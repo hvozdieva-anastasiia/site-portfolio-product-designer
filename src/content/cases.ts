@@ -34,7 +34,7 @@ export const cases: Case[] = [
     title: 'FinTech Trading Platform',
     kind: 'Web platform',
     summary:
-      'A web trading platform for a retail broker. I redesigned the screens around the client’s money, from the profile menu and account centre to deposits, withdrawals and news, and took two hypotheses through to the design.',
+      'A web trading platform for a retail broker. I redesigned the screens around the client’s money, from the profile menu and account centre to deposits, withdrawals and news, on web and mobile.',
     domains: [
       {
         label: 'Design',
